@@ -2,7 +2,7 @@
 
 Dự án xây dựng website giới thiệu Quán nhậu 5&5, thực đơn điện tử và thông tin liên hệ. Dự án được tổ chức theo các giai đoạn phân tích, thiết kế, xây dựng, kiểm thử và triển khai; phù hợp cho một người thực hiện với sự hỗ trợ của AI.
 
-**Trạng thái:** Khởi tạo dự án và lập kế hoạch. Website chưa được xây dựng hoặc triển khai.
+**Trạng thái:** Đã có bản thử website tĩnh. Chưa triển khai chính thức cho khách; giá là giá mẫu và thông tin liên hệ còn cần xác nhận.
 
 ## Mục tiêu phiên bản đầu
 
@@ -31,3 +31,7 @@ Dự án xây dựng website giới thiệu Quán nhậu 5&5, thực đơn đi�
 ## Cách quản lý
 
 Nhánh `main` dành cho phiên bản ổn định; phát triển từng chức năng trên nhánh `feature/...` khi phù hợp. Ghi công việc, thay đổi và kết quả kiểm tra ngắn gọn. Công nghệ và hướng dẫn chạy sẽ được bổ sung sau khi chọn giải pháp.
+
+## Chạy bản thử
+
+Mở `index.html` trong trình duyệt hoặc chạy `python -m http.server 8000` tại thư mục dự án, sau đó mở địa chỉ được máy tính hiển thị. Website dùng HTML, CSS và JavaScript, không cần cài gói bổ sung.
