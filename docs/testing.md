@@ -1,6 +1,6 @@
 # Kế hoạch kiểm thử ban đầu
 
-Chưa thực hiện kiểm thử vì website chưa được xây dựng.
+Bản thử đã kiểm tra cú pháp JavaScript, đối chiếu 49 món và thử tìm kiếm không dấu, lọc nhóm, ghi chú gà nướng. Đã xem giao diện trên trình duyệt máy tính; cần tiếp tục thử trên điện thoại thực tế trước khi đưa vào sử dụng.
 
 - Đối chiếu đủ 49 món với menu đã xác nhận, kiểm tra tên, giá thử và ghi chú gà nướng.
 - Xác nhận giá bán thật trước khi công bố cho khách.
