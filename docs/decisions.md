@@ -1,0 +1,12 @@
+# Các quyết định
+
+| Quyết định | Trạng thái |
+|---|---|
+| Làm website giới thiệu và thực đơn trước; 3D thực hiện sau. | Đã thống nhất. |
+| Tổ chức dự án theo quy trình capstone tinh gọn cho một người. | Đã thống nhất. |
+| 49 món theo menu; “Miếng gà” và “Huyết nấu tô” đúng tên. | Đã xác nhận. |
+| Giá thử 60.000 đồng cho món thường; 130.000 đồng cho Gà lá giang, Gà hấp hành, Gà nướng. | Đã thống nhất làm mẫu; cần xác nhận giá thật trước khi công bố. |
+| Địa chỉ theo chủ dự án: Tân Mỹ, Điện Bàn, Đà Nẵng. | Đã cung cấp; cần địa chỉ chi tiết và bản đồ. |
+| Repository dự kiến `quan-nhau-5va5`, công khai. | Chủ dự án đã chọn. |
+| Bộ màu xanh lá đậm, kem và cam đất. | Đề xuất; chờ duyệt giao diện. |
+| Công nghệ, tên miền, nơi lưu trữ website. | Chưa chọn. |
