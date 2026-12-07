@@ -1,0 +1,33 @@
+# Quán nhậu 5&5 — Website
+
+Dự án xây dựng website giới thiệu Quán nhậu 5&5, thực đơn điện tử và thông tin liên hệ. Dự án được tổ chức theo các giai đoạn phân tích, thiết kế, xây dựng, kiểm thử và triển khai; phù hợp cho một người thực hiện với sự hỗ trợ của AI.
+
+**Trạng thái:** Khởi tạo dự án và lập kế hoạch. Website chưa được xây dựng hoặc triển khai.
+
+## Mục tiêu phiên bản đầu
+
+- Giới thiệu quán, không gian và thông tin liên hệ.
+- Hiển thị 49 món theo thực đơn, có giá thử và tìm kiếm hoặc lọc món.
+- Hiển thị rõ ghi chú cần liên hệ trước cho gà nướng.
+- Sử dụng thuận tiện trên điện thoại và máy tính.
+
+**Giá trong tài liệu là giá mẫu**, chưa xác nhận là giá bán thực tế. Phải kiểm tra lại từng món trước khi sử dụng phục vụ khách hàng.
+
+## Thông tin ban đầu
+
+- Địa chỉ theo chủ dự án cung cấp: Tân Mỹ, Điện Bàn, Đà Nẵng. Chưa có địa chỉ chi tiết và liên kết bản đồ được xác nhận.
+- Thực đơn: 49 món; số điện thoại in trên menu cũ cần xác nhận trước khi dùng trên website.
+- Phần mô hình 3D của quán sẽ được xem xét sau khi website cơ bản ổn định.
+
+## Tài liệu
+
+- [Yêu cầu](docs/requirements.md)
+- [Thực đơn và giá mẫu](docs/menu.md)
+- [Danh sách công việc](docs/backlog.md)
+- [Thiết kế](docs/design.md)
+- [Kiểm thử](docs/testing.md)
+- [Quyết định dự án](docs/decisions.md)
+
+## Cách quản lý
+
+Nhánh `main` dành cho phiên bản ổn định; phát triển từng chức năng trên nhánh `feature/...` khi phù hợp. Ghi công việc, thay đổi và kết quả kiểm tra ngắn gọn. Công nghệ và hướng dẫn chạy sẽ được bổ sung sau khi chọn giải pháp.
