@@ -90,3 +90,12 @@ body{line-height:1.6}.wrap{width:min(1200px,calc(100% - 80px))}.preview-banner{m
 .space-sign small{font-size:clamp(.48rem,1vw,.8rem);font-weight:800;letter-spacing:.12em}
 @media(max-width:760px){.space-image{aspect-ratio:2/1}}
 @media(max-width:520px){.space-image{aspect-ratio:2/1}.space-sign small{font-size:.5rem}.space-image>span{font-size:.55rem;left:8px;bottom:8px}}
+
+/* Kiểu bảng hiệu cho tranh minh họa mặt tiền. */
+.space-sign{top:17%;left:26.3%;width:47%;height:19%;transform:rotate(3deg);gap:0;color:#fff5df;--logo-accent:#f1ca8a;pointer-events:none}
+.sign-layout{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1%;text-align:center;filter:drop-shadow(0 1px 1px #0a2016aa)}
+.sign-caption{display:flex;align-items:center;justify-content:center;gap:.4em;font-family:Arial,sans-serif;font-size:clamp(.35rem,.67vw,.57rem);font-weight:800;letter-spacing:.18em;line-height:1;color:#f7e9c9}
+.sign-caption i{display:block;width:1.5em;height:1px;background:#d3aa68}
+.space-sign .sign-logo{width:auto;height:55%;max-width:48%;display:block}
+.sign-location{font-family:Arial,sans-serif;color:#f3e5c7;font-size:clamp(.26rem,.42vw,.4rem);font-weight:700;letter-spacing:.14em;line-height:1.1}
+@media(max-width:620px){.sign-caption{font-size:clamp(.25rem,1.4vw,.43rem)}.sign-location{font-size:clamp(.21rem,1vw,.33rem)}.space-sign .sign-logo{width:auto;height:55%;max-width:48%}}
