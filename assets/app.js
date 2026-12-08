@@ -21,7 +21,7 @@
       article.className = 'dish';
       const top = document.createElement('div'); top.className = 'dish-top';
       const category = document.createElement('span'); category.textContent = categories[item.category];
-      const mark = document.createElement('span'); mark.className = 'dish-star'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = '✳';
+      const mark = document.createElement('span'); mark.className = 'dish-star'; mark.setAttribute('aria-hidden', 'true');
       top.append(category, mark);
       const heading = document.createElement('h3'); heading.textContent = item.name;
       const bottom = document.createElement('div'); bottom.className = 'dish-bottom';

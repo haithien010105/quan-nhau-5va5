@@ -99,3 +99,14 @@ body{line-height:1.6}.wrap{width:min(1200px,calc(100% - 80px))}.preview-banner{m
 .space-sign .sign-logo{width:auto;height:55%;max-width:48%;display:block}
 .sign-location{font-family:Arial,sans-serif;color:#f3e5c7;font-size:clamp(.26rem,.42vw,.4rem);font-weight:700;letter-spacing:.14em;line-height:1.1}
 @media(max-width:620px){.sign-caption{font-size:clamp(.25rem,1.4vw,.43rem)}.sign-location{font-size:clamp(.21rem,1vw,.33rem)}.space-sign .sign-logo{width:auto;height:55%;max-width:48%}}
+
+/* Chi tiết trang trí và bố cục liên hệ trên màn hình nhỏ. */
+.eyebrow-dot,.dish-star{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.dish-star{color:#bf704d}
+.place-card{gap:8px;padding:40px 30px}
+.place-card .place-logo{margin:4px 0}
+.place-card>p{margin:0;line-height:1.5}
+.place-card-bottom{position:static;display:block;margin-top:4px;line-height:1.5}
+.place-card-bottom span:last-child{font-size:inherit}
+@media(max-width:620px){.nav-wrap{gap:8px}.nav{display:none}.nav-button{white-space:nowrap;flex:none}.place-card{padding:38px 25px;min-height:270px}}
+@media(max-width:380px){.brand-mark{width:60px}.brand{gap:8px}.brand-text{font-size:.6rem}.brand-text small{font-size:.5rem}.nav-button{padding:10px 12px;font-size:.75rem}}
