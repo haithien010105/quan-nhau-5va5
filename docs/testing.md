@@ -11,11 +11,11 @@ Ngày kiểm thử: 08/12/2026. Bản gốc được kiểm tra: commit `24bfb1f
 | Cú pháp và tài nguyên | Đạt trong phạm vi kiểm tra | Kiểm tra cú pháp hai tệp JavaScript; đối chiếu đường dẫn ảnh, thuộc tính alt, ID và liên kết nội bộ trong HTML. |
 | Bản đồ | Đạt theo xác nhận của chủ dự án | Ngày 08/12/2026, chủ dự án xác nhận đã xem được vị trí quán qua website. Trước đó môi trường kiểm thử tự động bị Google yêu cầu xác minh lưu lượng. |
 | Nút gọi | Đạt theo xác nhận của chủ dự án | Ngày 08/12/2026, chủ dự án xác nhận chức năng gọi được. Số liên hệ đã cung cấp là 0935 465 305. |
-| Giao diện điện thoại | Đã xem ảnh; cần kiểm tra lại | Ngày 08/12/2026 chủ dự án gửi ảnh chụp trên iPhone. Thấy chữ trong khung liên hệ chồng nhau, dấu trang trí thành emoji xanh và thanh đầu trang chật. Đã chỉnh mã; cần chủ dự án xem lại trên iPhone. Ảnh không xác nhận được các thao tác tìm/lọc/xem thêm trên điện thoại. |
+| Giao diện điện thoại | Đạt đối với các phần thể hiện trong ảnh | Ngày 08/12/2026 chủ dự án gửi ảnh chụp lại trên iPhone sau khi sửa: nút ở đầu trang gọn, dấu trang trí không còn thành emoji xanh, chữ trong khung liên hệ không còn chồng nhau. Các ảnh không thể xác nhận thao tác tìm, lọc và xem thêm trên điện thoại hoặc các kích thước màn hình khác. |
 
 ## Việc cần làm tiếp
 
-1. Xem lại bản thử sau khi sửa trên iPhone, kiểm tra thanh đầu trang, dấu trang trí, khung liên hệ, tìm/lọc và xem thêm.
+1. Thử thao tác tìm món, lọc nhóm và xem thêm trên điện thoại; ghi kết quả.
 2. Ghi nhận các lỗi giao diện trên điện thoại nếu có và kiểm tra lại sau khi sửa.
 3. Chủ quán xác nhận giá bán thực tế từng món và ngày hoạt động trước khi đưa website cho khách sử dụng.
 4. Ghi lại thiết bị, trình duyệt, bước tái hiện và ảnh chụp khi phát hiện lỗi.
