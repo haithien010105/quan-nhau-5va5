@@ -9,15 +9,15 @@ Ngày kiểm thử: 08/12/2026. Bản gốc được kiểm tra: commit `24bfb1f
 | Thao tác trên trình duyệt máy tính | Đạt với các trường hợp đã thử | Thử tìm “ca duoi”, từ khóa không tồn tại, xóa tìm kiếm, lọc nhóm gà, trở lại tất cả và xem thêm từ 12 đến 24 món. |
 | Giao diện máy tính | Đã kiểm tra | Ảnh đầu trang và tranh mặt tiền tải được. Đã chỉnh vị trí chữ trên bảng hiệu và ghi rõ hình đầu trang là hình minh họa AI; xem lại bằng trình duyệt máy tính. |
 | Cú pháp và tài nguyên | Đạt trong phạm vi kiểm tra | Kiểm tra cú pháp hai tệp JavaScript; đối chiếu đường dẫn ảnh, thuộc tính alt, ID và liên kết nội bộ trong HTML. |
-| Bản đồ | Chưa hoàn tất | Nút mở liên kết do chủ quán cung cấp và chuyển tới Google Maps; Google yêu cầu xác minh lưu lượng trong môi trường thử nên chưa xác nhận được địa điểm thực tế. |
-| Nút gọi | Chưa hoàn tất | Liên kết dùng số 0935 465 305 do chủ quán xác nhận; chưa thử mở trình gọi hoặc gọi thực tế trên điện thoại. |
-| Giao diện điện thoại | Chưa hoàn tất | Chưa kiểm tra trên thiết bị điện thoại thật hoặc mô phỏng đúng kích thước màn hình điện thoại. |
+| Bản đồ | Đạt theo xác nhận của chủ dự án | Ngày 08/12/2026, chủ dự án xác nhận đã xem được vị trí quán qua website. Trước đó môi trường kiểm thử tự động bị Google yêu cầu xác minh lưu lượng. |
+| Nút gọi | Đạt theo xác nhận của chủ dự án | Ngày 08/12/2026, chủ dự án xác nhận chức năng gọi được. Số liên hệ đã cung cấp là 0935 465 305. |
+| Giao diện điện thoại | Chưa hoàn tất | Chưa có kết quả kiểm tra đầy đủ về bố cục, hình ảnh và thao tác trên màn hình điện thoại. |
 
 ## Việc cần làm tiếp
 
 1. Mở bản thử trên điện thoại thật, kiểm tra độ dễ đọc, hình ảnh, thao tác tìm/lọc và các nút.
-2. Bấm chỉ đường và xác nhận đúng vị trí quán; bấm gọi để xác nhận ứng dụng gọi hiện đúng số.
+2. Ghi nhận các lỗi giao diện trên điện thoại nếu có và kiểm tra lại sau khi sửa.
 3. Chủ quán xác nhận giá bán thực tế từng món và ngày hoạt động trước khi đưa website cho khách sử dụng.
-4. Ghi lại thiết bị, trình duyệt, bước tái hiện và ảnh chụp khi phát hiện lỗi; sửa và kiểm tra lại.
+4. Ghi lại thiết bị, trình duyệt, bước tái hiện và ảnh chụp khi phát hiện lỗi.
 
 Bản hiện tại là bản xem thử riêng tư. Ảnh món ăn và không gian là hình minh họa AI, không dùng làm bằng chứng về hiện trạng quán.
