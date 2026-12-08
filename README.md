@@ -2,7 +2,7 @@
 
 Dự án xây dựng website giới thiệu Quán nhậu 5&5, thực đơn điện tử và thông tin liên hệ. Dự án được tổ chức theo các giai đoạn phân tích, thiết kế, xây dựng, kiểm thử và triển khai; phù hợp cho một người thực hiện với sự hỗ trợ của AI.
 
-**Trạng thái:** Đã có bản thử website tĩnh. Chưa triển khai chính thức cho khách; giá là giá mẫu và thông tin liên hệ còn cần xác nhận.
+**Trạng thái:** Đã có bản thử website tĩnh. Chưa triển khai chính thức cho khách; giá là giá mẫu; thông tin liên hệ được chủ quán cung cấp.
 
 ## Mục tiêu phiên bản đầu
 
@@ -15,8 +15,8 @@ Dự án xây dựng website giới thiệu Quán nhậu 5&5, thực đơn đi�
 
 ## Thông tin ban đầu
 
-- Địa chỉ theo chủ dự án cung cấp: Tân Mỹ, Điện Bàn, Đà Nẵng. Chưa có địa chỉ chi tiết và liên kết bản đồ được xác nhận.
-- Thực đơn: 49 món; số điện thoại in trên menu cũ cần xác nhận trước khi dùng trên website.
+- Địa chỉ theo chủ dự án: Tân Mỹ, Điện Bàn, Đà Nẵng; [Google Maps](https://maps.app.goo.gl/TdGAEoASBkfr721y9) do chủ quán cung cấp.
+- Số điện thoại: 0935 465 305; giờ mở cửa: 12:00 trưa – 00:00 đêm (chưa ghi ngày hoạt động).\n- Thực đơn: 49 món, giá hiển thị là giá mẫu.
 - Phần mô hình 3D của quán sẽ được xem xét sau khi website cơ bản ổn định.
 
 ## Tài liệu

@@ -39,3 +39,18 @@ body{line-height:1.6}.wrap{width:min(1200px,calc(100% - 80px))}.preview-banner{m
 .menu-logo{width:62px}
 .place-card .place-logo{width:min(240px,78%)}
 @media(max-width:620px){.brand-mark{width:72px}.photo-badge .brand-graphic{width:41px}.menu-logo{width:48px}.place-card .place-logo{width:min(195px,78%)}}
+
+/* Thông tin liên hệ của quán. */
+.contact-list{display:grid;gap:18px;margin-top:28px}
+.contact-row{display:flex;align-items:center;gap:15px}
+.contact-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:#e8eee1;color:#244b3c}
+.contact-icon svg{width:21px;height:21px}
+.contact-row small{display:block;color:#697b6c;font-size:.69rem;letter-spacing:.12em;font-weight:750}
+.contact-row strong{display:block;color:#173d30;font-size:.98rem;line-height:1.45}
+.contact-row strong a:hover{text-decoration:underline}
+.contact-detail{display:block;color:#68756b;font-size:.82rem}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.contact-actions .button{min-height:48px}
+.contact-map{background:transparent;color:#173d30;border:1px solid #42634e}
+.contact-map:hover{background:#e8eee1}
+@media(max-width:620px){.contact-list{gap:15px}.contact-actions{margin-top:23px}.contact-actions .button{flex:1 1 150px}}
