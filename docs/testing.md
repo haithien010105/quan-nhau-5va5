@@ -1,11 +1,23 @@
-# Kế hoạch kiểm thử ban đầu
+# Kết quả kiểm thử website Quán nhậu 5&5
 
-Bản thử đã kiểm tra cú pháp JavaScript, đối chiếu 49 món và thử tìm kiếm không dấu, lọc nhóm, ghi chú gà nướng. Đã xem ảnh minh họa và tìm kiếm trên trình duyệt máy tính. Số điện thoại, giờ và đường dẫn bản đồ theo thông tin chủ quán cung cấp; chưa xác minh được đích bản đồ hoặc gọi trên điện thoại. Cần kiểm tra trên điện thoại thực tế trước khi đưa vào sử dụng.
+Ngày kiểm thử: 08/12/2026. Bản gốc được kiểm tra: commit `24bfb1f` trên nhánh `feature/website-ban-dau`. Sau đó có chỉnh nhãn ảnh và vị trí chữ trên bảng hiệu minh họa.
 
-- Đối chiếu đủ 49 món với menu đã xác nhận, kiểm tra tên, giá thử và ghi chú gà nướng.
-- Xác nhận giá bán thật trước khi công bố cho khách.
-- Kiểm tra tìm kiếm, lọc và nội dung khi không có kết quả.
-- Kiểm tra thực tế nút gọi và đích đường dẫn chỉ đường trên điện thoại; thông tin đã được chủ quán cung cấp.
-- Kiểm tra hiển thị, khả năng đọc và thao tác trên điện thoại và máy tính.
-- Kiểm tra ảnh tải được, không bị méo và có mô tả phù hợp.
-- Ghi lại lỗi, điều kiện tái hiện, kết quả thực tế, dự kiến và kết quả kiểm tra lại.
+| Nội dung | Kết quả | Cách kiểm tra và ghi chú |
+| --- | --- | --- |
+| Thực đơn | Đạt | Đối chiếu 49 tên món với thực đơn đã xác nhận; 46 món giá mẫu 60.000đ, ba món gà 130.000đ. Gà nướng có ghi chú liên hệ trước. Giá chưa phải giá bán đã xác nhận. |
+| Tìm kiếm, lọc, xem thêm | Đạt trong phạm vi kiểm tra | 291 kiểm tra logic bằng môi trường DOM mô phỏng, không có kiểm tra thất bại. Bao gồm tìm đủ 49 món bằng tên có dấu, không dấu, viết hoa; lọc nhóm, kết hợp tìm kiếm, xem thêm và trạng thái không có kết quả. |
+| Thao tác trên trình duyệt máy tính | Đạt với các trường hợp đã thử | Thử tìm “ca duoi”, từ khóa không tồn tại, xóa tìm kiếm, lọc nhóm gà, trở lại tất cả và xem thêm từ 12 đến 24 món. |
+| Giao diện máy tính | Đã kiểm tra | Ảnh đầu trang và tranh mặt tiền tải được. Đã chỉnh vị trí chữ trên bảng hiệu và ghi rõ hình đầu trang là hình minh họa AI; xem lại bằng trình duyệt máy tính. |
+| Cú pháp và tài nguyên | Đạt trong phạm vi kiểm tra | Kiểm tra cú pháp hai tệp JavaScript; đối chiếu đường dẫn ảnh, thuộc tính alt, ID và liên kết nội bộ trong HTML. |
+| Bản đồ | Chưa hoàn tất | Nút mở liên kết do chủ quán cung cấp và chuyển tới Google Maps; Google yêu cầu xác minh lưu lượng trong môi trường thử nên chưa xác nhận được địa điểm thực tế. |
+| Nút gọi | Chưa hoàn tất | Liên kết dùng số 0935 465 305 do chủ quán xác nhận; chưa thử mở trình gọi hoặc gọi thực tế trên điện thoại. |
+| Giao diện điện thoại | Chưa hoàn tất | Chưa kiểm tra trên thiết bị điện thoại thật hoặc mô phỏng đúng kích thước màn hình điện thoại. |
+
+## Việc cần làm tiếp
+
+1. Mở bản thử trên điện thoại thật, kiểm tra độ dễ đọc, hình ảnh, thao tác tìm/lọc và các nút.
+2. Bấm chỉ đường và xác nhận đúng vị trí quán; bấm gọi để xác nhận ứng dụng gọi hiện đúng số.
+3. Chủ quán xác nhận giá bán thực tế từng món và ngày hoạt động trước khi đưa website cho khách sử dụng.
+4. Ghi lại thiết bị, trình duyệt, bước tái hiện và ảnh chụp khi phát hiện lỗi; sửa và kiểm tra lại.
+
+Bản hiện tại là bản xem thử riêng tư. Ảnh món ăn và không gian là hình minh họa AI, không dùng làm bằng chứng về hiện trạng quán.

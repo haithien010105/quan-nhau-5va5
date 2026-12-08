@@ -32,7 +32,7 @@ Dự án xây dựng website giới thiệu Quán nhậu 5&5, thực đơn đi�
 
 ## Cách quản lý
 
-Nhánh `main` dành cho phiên bản ổn định; phát triển từng chức năng trên nhánh `feature/...` khi phù hợp. Ghi công việc, thay đổi và kết quả kiểm tra ngắn gọn. Công nghệ và hướng dẫn chạy sẽ được bổ sung sau khi chọn giải pháp.
+Nhánh `main` dành cho phiên bản ổn định; phát triển từng chức năng trên nhánh `feature/...` khi phù hợp. Ghi công việc, thay đổi và kết quả kiểm tra ngắn gọn. Công nghệ và hướng dẫn chạy được mô tả ở mục bên dưới.
 
 ## Chạy bản thử
 
