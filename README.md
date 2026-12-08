@@ -37,3 +37,15 @@ Nhánh `main` dành cho phiên bản ổn định; phát triển từng chức n
 ## Chạy bản thử
 
 Mở `index.html` trong trình duyệt hoặc chạy `python -m http.server 8000` tại thư mục dự án, sau đó mở địa chỉ được máy tính hiển thị. Website dùng HTML, CSS và JavaScript, không cần cài gói bổ sung.
+
+## Kiểm thử tự động
+
+Cần Node.js 20 trở lên. Tại thư mục dự án, chạy:
+
+```sh
+node --check assets/menu.js
+node --check assets/app.js
+node --test tests/*.test.js
+```
+
+Bộ kiểm thử đối chiếu thực đơn với `docs/menu.md`, kiểm tra tìm kiếm, lọc, xem thêm và thông tin liên hệ trong HTML. Khi thay đổi thực đơn đã xác nhận, cập nhật dữ liệu, tài liệu và các kỳ vọng kiểm thử liên quan. Các kiểm thử mô phỏng DOM, không thay thế kiểm thử thực tế trên điện thoại. GitHub Actions được cấu hình chạy các lệnh này khi có push hoặc pull request.

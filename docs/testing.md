@@ -21,3 +21,7 @@ Ngày kiểm thử: 08/12/2026. Bản gốc được kiểm tra: commit `24bfb1f
 4. Ghi lại thiết bị, trình duyệt, bước tái hiện và ảnh chụp khi phát hiện lỗi.
 
 Bản hiện tại là bản xem thử riêng tư. Ảnh món ăn và không gian là hình minh họa AI, không dùng làm bằng chứng về hiện trạng quán.
+
+## Bộ kiểm thử chạy lại
+
+Bổ sung ngày 08/12/2026: chạy `node --check assets/menu.js`, `node --check assets/app.js` và `node --test tests/*.test.js` tại máy thực thi: **7 trường hợp đạt, 0 thất bại**. Bộ kiểm thử dùng Node.js và DOM mô phỏng; bao gồm đối chiếu 49 món với tài liệu, tìm không dấu, lọc gà, xem thêm, trạng thái rỗng và liên kết liên hệ. Đây không phải kết quả kiểm thử tương tác thực tế trên điện thoại. Cấu hình GitHub Actions đã được thêm; trạng thái chạy xem trong tab Actions của repository.
