@@ -37,3 +37,7 @@ Ngày 08/12/2026: tách website thành 5 trang. Đã kiểm tra liên kết nộ
 ## Thanh điều hướng khi cuộn
 
 Ngày 08/12/2026: kiểm tra trên trình duyệt máy tính, thanh điều hướng còn ở đầu màn hình sau khi cuộn trang thực đơn; nhấn “Xem toàn bộ thực đơn” vẫn nhìn thấy tiêu đề. CSS có quy tắc cho màn hình nhỏ; chưa thử trên điện thoại thật.
+
+## Giới thiệu trên Trang chủ
+
+Ngày 08/12/2026: chuyển nội dung giới thiệu lên Trang chủ sau phần mở đầu; mục Giới thiệu dẫn đến phần này. Kiểm tra cuộn và bấm mục Giới thiệu trên trình duyệt máy tính. Bộ kiểm thử Node đã điều chỉnh và chạy tại máy thực thi: 8 trường hợp đạt, 0 thất bại.

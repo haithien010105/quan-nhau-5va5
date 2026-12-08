@@ -6,7 +6,7 @@ Dự án xây dựng website giới thiệu Quán nhậu 5&5, thực đơn đi�
 
 ## Cấu trúc website
 
-Website gồm các trang Trang chủ (`index.html`), Giới thiệu (`gioi-thieu.html`), Thực đơn (`thuc-don.html`), Không gian (`khong-gian.html`) và Liên hệ (`lien-he.html`). Thanh điều hướng dùng chung giúp chuyển trang; trên điện thoại có nút Menu.
+Trang chủ (`index.html`) có phần giới thiệu quán. Thực đơn (`thuc-don.html`), Không gian (`khong-gian.html`) và Liên hệ (`lien-he.html`) có trang riêng. Mục Giới thiệu trên thanh điều hướng dẫn đến phần giới thiệu ở Trang chủ; `gioi-thieu.html` vẫn được giữ cho các liên kết cũ. Trên điện thoại có nút Menu.
 
 ## Mục tiêu phiên bản đầu
 

@@ -6,7 +6,7 @@ Gần gũi, ấm cúng, dễ đọc và ưu tiên điện thoại. Bộ màu g�
 
 ## Bố cục website
 
-Website gồm năm trang riêng: Trang chủ, Giới thiệu, Thực đơn, Không gian và Liên hệ. Thanh điều hướng có liên kết tới từng trang; trên điện thoại có nút Menu. Trang thực đơn đặt phần tìm kiếm, lọc và danh sách món trước các ảnh gợi ý.
+Trang chủ gồm phần mở đầu và giới thiệu quán; Thực đơn, Không gian và Liên hệ có trang riêng. Mục Giới thiệu trên thanh điều hướng dẫn đến phần giới thiệu ở Trang chủ; trang giới thiệu cũ vẫn truy cập được bằng liên kết cũ. Trên điện thoại có nút Menu. Trang thực đơn đặt phần tìm kiếm, lọc và danh sách món trước các ảnh gợi ý.
 
 ## Ảnh
 
