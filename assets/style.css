@@ -142,3 +142,8 @@ body{line-height:1.6}.wrap{width:min(1200px,calc(100% - 80px))}.preview-banner{m
 .home-links-grid b{margin-top:12px;color:var(--orange);font-size:.9rem}
 @media(max-width:800px){.nav-wrap{gap:10px}.nav{gap:12px;font-size:.8rem}.nav-button{padding:10px 13px;font-size:.75rem}}
 @media(max-width:620px){.nav{display:none}.nav-button{display:none}.mobile-nav{display:block}.home-links-grid{grid-template-columns:1fr}.home-links-grid a{padding:20px}.home-links h2{font-size:2.2rem}.hero-bottom a{color:var(--green)}}
+
+/* Giữ thanh điều hướng khi cuộn và chừa chỗ cho liên kết đến các mục. */
+.site-header{position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(16,42,33,.08)}
+html{scroll-padding-top:104px}
+@media(max-width:620px){html{scroll-padding-top:88px}}

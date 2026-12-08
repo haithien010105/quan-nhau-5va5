@@ -33,3 +33,7 @@ Ngày 08/12/2026: chủ dự án xác nhận ảnh lỗi dấu và khoảng các
 ## Điều hướng nhiều trang
 
 Ngày 08/12/2026: tách website thành 5 trang. Đã kiểm tra liên kết nội bộ, ID và tài nguyên trên cả 5 trang; thử chuyển từ Trang chủ sang Thực đơn, Không gian, Liên hệ trên trình duyệt máy tính, thử tìm không dấu. Bộ kiểm thử Node cập nhật: 8 trường hợp đạt, 0 thất bại tại máy thực thi. Menu điều hướng điện thoại dùng nút mở/đóng; chưa thử lại trên điện thoại thật với cấu trúc mới.
+
+## Thanh điều hướng khi cuộn
+
+Ngày 08/12/2026: kiểm tra trên trình duyệt máy tính, thanh điều hướng còn ở đầu màn hình sau khi cuộn trang thực đơn; nhấn “Xem toàn bộ thực đơn” vẫn nhìn thấy tiêu đề. CSS có quy tắc cho màn hình nhỏ; chưa thử trên điện thoại thật.
