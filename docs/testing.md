@@ -26,6 +26,6 @@ Bản hiện tại là bản xem thử riêng tư. Ảnh món ăn và không gia
 
 Bổ sung ngày 08/12/2026: chạy `node --check assets/menu.js`, `node --check assets/app.js` và `node --test tests/*.test.js` tại máy thực thi: **7 trường hợp đạt, 0 thất bại**. Bộ kiểm thử dùng Node.js và DOM mô phỏng; bao gồm đối chiếu 49 món với tài liệu, tìm không dấu, lọc gà, xem thêm, trạng thái rỗng và liên kết liên hệ. Đây không phải kết quả kiểm thử tương tác thực tế trên điện thoại. Cấu hình GitHub Actions đã được thêm; trạng thái chạy xem trong tab Actions của repository.
 
-## Chữ tiếng Việt trên iPhone
+## Chữ tiếng Việt trên máy tính
 
-Ngày 08/12/2026: chủ dự án cung cấp ảnh cho thấy dấu và khoảng cách ở chữ nghiêng, ví dụ chữ “nhiều”, chưa đẹp. Đã đổi phông chữ nghiêng của các tiêu đề trên màn hình nhỏ sang phông hệ thống, điều chỉnh khoảng cách ký tự. Cần kiểm tra lại trên iPhone thật; chưa thể kết luận đã hết lỗi chỉ từ mã nguồn.
+Ngày 08/12/2026: chủ dự án xác nhận ảnh lỗi dấu và khoảng cách chữ, như “nhiều”, “một cuộc hẹn vui” và “cùng ngồi lại”, được chụp trên máy tính. Trước đó đã hiểu nhầm thành lỗi trên iPhone và chỉ đổi phông cho màn hình nhỏ. Đã đổi phông cho tiêu đề và chữ trên ảnh trên mọi kích thước, đồng thời bỏ khoảng cách chữ âm tại các vị trí liên quan. Trên trình duyệt kiểm thử máy tính, các ví dụ hiển thị liền dấu; cần chủ dự án kiểm tra lại trên máy tính của mình.

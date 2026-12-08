@@ -111,13 +111,12 @@ body{line-height:1.6}.wrap{width:min(1200px,calc(100% - 80px))}.preview-banner{m
 @media(max-width:620px){.nav-wrap{gap:8px}.nav{display:none}.nav-button{white-space:nowrap;flex:none}.place-card{padding:38px 25px;min-height:270px}}
 @media(max-width:380px){.brand-mark{width:60px}.brand{gap:8px}.brand-text{font-size:.6rem}.brand-text small{font-size:.5rem}.nav-button{padding:10px 12px;font-size:.75rem}}
 
-/* Dùng chữ nghiêng hệ thống trên điện thoại để giữ dấu tiếng Việt liền mạch. */
-@media(max-width:620px){
-  .hero h1 em,.intro h2 em,.featured-heading h2 em,.menu-heading h2 em,
-  .space-copy h2 em,.place-section h2 em,.closing h2 em{
-    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    font-style:italic;
-    font-weight:400;
-    letter-spacing:normal;
-  }
+/* Phông hệ thống hỗ trợ tiếng Việt cho các tiêu đề và chữ trên ảnh. */
+:root{--serif:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.hero h1 em,.intro h2 em,.featured-heading h2 em,.menu-heading h2 em,
+.space-copy h2 em,.place-section h2 em,.closing h2 em{
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:normal;
 }
+.photo-bottom strong{letter-spacing:normal}
