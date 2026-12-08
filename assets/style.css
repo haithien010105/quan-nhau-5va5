@@ -15,3 +15,20 @@ body{line-height:1.6}.wrap{width:min(1200px,calc(100% - 80px))}.preview-banner{m
 @media(prefers-reduced-motion:reduce){.button{transition:none}.button:hover{transform:none}}
 [hidden]{display:none!important}
 .photo-badge{display:flex;justify-content:center;align-items:center}
+
+/* Chữ 5&5 vẽ vector, dễ đọc ở nhiều kích thước. */
+.brand-graphic{display:block;width:100%;height:auto;color:inherit;overflow:visible}
+.mark-amp{fill:var(--logo-accent,#c65a32)}
+.brand-mark{display:block;width:74px;flex:none;line-height:0;letter-spacing:normal}
+.brand-text{font-size:.72rem;letter-spacing:.12em}
+.brand-text small{font-size:.6rem;letter-spacing:.06em}
+.photo-badge{--logo-accent:#c65a32;color:#173d30}
+.photo-badge .brand-graphic{width:48px;height:auto}
+.menu-logo{display:block;width:54px;margin:4px auto;line-height:0;color:var(--green)}
+.menu-logo .brand-graphic{width:100%;height:auto}
+.place-card{--logo-accent:#ffd79b;color:#fff7e5}
+.place-card .place-logo{display:block;width:min(220px,75%);margin:14px 0 7px;line-height:0;color:inherit}
+.place-logo .brand-graphic{width:100%;height:auto}
+.footer-brand{--logo-accent:#e59669}
+@media(max-width:620px){.brand-mark{width:66px}.brand-text{font-size:.66rem}.brand-text small{font-size:.56rem}.menu-logo{width:43px}.photo-badge .brand-graphic{width:38px}.place-card .place-logo{width:min(185px,75%)}}
+.place-section .place-card p{color:#fff7e5}
