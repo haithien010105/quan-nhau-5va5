@@ -1,0 +1,20 @@
+name: Kiểm thử website
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-thu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+      - name: Kiểm tra cú pháp và thực đơn
+        run: |
+          node --check assets/menu.js
+          node --check assets/app.js
+          node --test tests/*.test.js

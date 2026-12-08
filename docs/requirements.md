@@ -13,7 +13,8 @@ Khách hàng xem món ăn, giá, không gian và tìm cách liên hệ quán tr�
 | FR-03 | Tìm hoặc lọc món | Khách tìm được món theo tên hoặc lựa chọn nhóm. |
 | FR-04 | Ghi chú món | Gà nướng được ghi cần liên hệ trước. |
 | FR-05 | Hình ảnh không gian | Hiển thị ảnh thật sau khi được cung cấp. |
-| FR-06 | Liên hệ | Hiển thị địa chỉ, điện thoại và chỉ đường sau khi xác nhận. |
+| FR-06 | Liên hệ | Hiển thị địa chỉ, giờ 12:00–00:00, điện thoại và liên kết chỉ đường do chủ quán cung cấp. |
+| FR-07 | Điều hướng website | Giới thiệu nằm trên Trang chủ; Thực đơn, Không gian và Liên hệ có trang riêng, có điều hướng trên máy tính và điện thoại. |
 | NFR-01 | Giao diện | Dùng được trên điện thoại và máy tính, chữ dễ đọc. |
 | NFR-02 | Nội dung | Giá thử được đánh dấu; kiểm tra giá thật trước khi công bố. |
 
