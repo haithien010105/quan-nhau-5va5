@@ -1,0 +1,184 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "40cb179e-6d33-407f-924b-d54591175ab7",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "dishes": {
+      "name": "dishes",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "price": {
+          "name": "price",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category": {
+          "name": "category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "note": {
+          "name": "note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "''"
+        },
+        "visible": {
+          "name": "visible",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "revision": {
+          "name": "revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "price_status": {
+          "name": "price_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'sample'"
+        }
+      },
+      "indexes": {
+        "idx_dishes_public": {
+          "name": "idx_dishes_public",
+          "columns": [
+            "visible",
+            "created_at",
+            "id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "dish_name": {
+          "name": "dish_name",
+          "value": "length(trim(\"dishes\".\"name\")) BETWEEN 1 AND 100"
+        },
+        "dish_price": {
+          "name": "dish_price",
+          "value": "typeof(\"dishes\".\"price\") = 'integer' AND \"dishes\".\"price\" BETWEEN 0 AND 1000000000"
+        },
+        "dish_category": {
+          "name": "dish_category",
+          "value": "\"dishes\".\"category\" IN ('bò','gà','cá_hải_sản','ốc_ếch','rau','khác')"
+        },
+        "dish_note": {
+          "name": "dish_note",
+          "value": "length(\"dishes\".\"note\") <= 200"
+        },
+        "dish_visible": {
+          "name": "dish_visible",
+          "value": "\"dishes\".\"visible\" IN (0, 1)"
+        },
+        "dish_revision": {
+          "name": "dish_revision",
+          "value": "\"dishes\".\"revision\" > 0"
+        },
+        "dish_price_status": {
+          "name": "dish_price_status",
+          "value": "\"dishes\".\"price_status\" IN ('sample', 'actual')"
+        }
+      }
+    },
+    "menu_seed_markers": {
+      "name": "menu_seed_markers",
+      "columns": {
+        "seed_key": {
+          "name": "seed_key",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "run_token": {
+          "name": "run_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "item_count": {
+          "name": "item_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "seed_item_count": {
+          "name": "seed_item_count",
+          "value": "\"menu_seed_markers\".\"item_count\" = 49"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}
