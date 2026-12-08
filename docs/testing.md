@@ -41,3 +41,7 @@ Ngày 08/12/2026: kiểm tra trên trình duyệt máy tính, thanh điều hư�
 ## Giới thiệu trên Trang chủ
 
 Ngày 08/12/2026: chuyển nội dung giới thiệu lên Trang chủ sau phần mở đầu; mục Giới thiệu dẫn đến phần này. Kiểm tra cuộn và bấm mục Giới thiệu trên trình duyệt máy tính. Bộ kiểm thử Node đã điều chỉnh và chạy tại máy thực thi: 8 trường hợp đạt, 0 thất bại.
+
+## Thanh menu gọn hơn
+
+Ngày 08/12/2026: đã bỏ mục Giới thiệu khỏi thanh điều hướng trên các trang; nội dung giới thiệu vẫn ở Trang chủ. Đã kiểm tra thanh điều hướng và mở Thực đơn trên trình duyệt máy tính; bộ kiểm thử Node đã cập nhật và chạy thành công 8 trường hợp. Chưa thử giao diện trên điện thoại thật sau thay đổi này.

@@ -129,7 +129,7 @@ test('nội dung liên hệ và nhãn giá mẫu trong trang không bị mất',
 
 test('năm trang đều có điều hướng và liên kết nội bộ hợp lệ', () => {
   const pages = ['index.html', 'gioi-thieu.html', 'thuc-don.html', 'khong-gian.html', 'lien-he.html'];
-  const navTargets = ['index.html', 'index.html#cau-chuyen', 'thuc-don.html', 'khong-gian.html', 'lien-he.html'];
+  const navTargets = ['index.html', 'thuc-don.html', 'khong-gian.html', 'lien-he.html'];
   assert.ok(read('index.html').includes('id="cau-chuyen"'), 'Trang chủ thiếu phần giới thiệu');
   for (const page of pages) {
     const source = read(page);
