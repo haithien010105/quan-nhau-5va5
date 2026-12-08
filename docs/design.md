@@ -10,7 +10,7 @@ Gần gũi, ấm cúng, dễ đọc và ưu tiên điện thoại. Bộ màu g�
 
 ## Ảnh
 
-Ưu tiên ảnh thật của quán và món ăn. Ảnh Street View hiện có dùng tham khảo hình dáng; cần ảnh hiện tại và xác định quyền sử dụng phù hợp trước khi dùng công khai.
+Đã tạo ba hình minh họa món ăn và một tranh mặt tiền bằng AI dựa trên ảnh Street View chủ quán cung cấp. Ảnh được gắn nhãn minh họa; không xác nhận đúng hiện trạng quán hay cách bày món. Ưu tiên đối chiếu và thay thế bằng ảnh thật khi có.
 
 ## Giai đoạn sau
 

@@ -16,7 +16,9 @@ Dự án xây dựng website giới thiệu Quán nhậu 5&5, thực đơn đi�
 ## Thông tin ban đầu
 
 - Địa chỉ theo chủ dự án: Tân Mỹ, Điện Bàn, Đà Nẵng; [Google Maps](https://maps.app.goo.gl/TdGAEoASBkfr721y9) do chủ quán cung cấp.
-- Số điện thoại: 0935 465 305; giờ mở cửa: 12:00 trưa – 00:00 đêm (chưa ghi ngày hoạt động).\n- Thực đơn: 49 món, giá hiển thị là giá mẫu.
+- Số điện thoại: 0935 465 305; giờ mở cửa: 12:00 trưa – 00:00 đêm (chưa ghi ngày hoạt động).
+- Thực đơn: 49 món, giá hiển thị là giá mẫu.
+- Hình mặt tiền được AI minh họa dựa trên ảnh Google Maps; các hình món ăn cũng là hình minh họa, không phải ảnh thực tế của quán.
 - Phần mô hình 3D của quán sẽ được xem xét sau khi website cơ bản ổn định.
 
 ## Tài liệu

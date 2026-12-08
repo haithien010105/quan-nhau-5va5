@@ -7,7 +7,7 @@
   const empty = document.querySelector('#empty');
   const more = document.querySelector('#show-more');
   const filters = [...document.querySelectorAll('.filter')];
-  const categories = { 'bò': 'MÓN BÒ & LÒNG', 'gà': 'GÀ & TRỨNG NON', 'cá_hải_sản': 'CÁ & HẢI SẢN', 'ốc_ếch': 'ỐC & ẾCH', 'rau': 'KHỔ QUA & RAU', 'khác': 'MÓN KHÁC' };
+  const categories = { 'bò': 'BÒ & LÁ SÁCH', 'gà': 'GÀ & TRỨNG NON', 'cá_hải_sản': 'CÁ & HẢI SẢN', 'ốc_ếch': 'ỐC & ẾCH', 'rau': 'KHỔ QUA & RAU', 'khác': 'MÓN KHÁC' };
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
   const money = new Intl.NumberFormat('vi-VN');
   let selected = 'all';
