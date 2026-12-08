@@ -25,3 +25,7 @@ Bản hiện tại là bản xem thử riêng tư. Ảnh món ăn và không gia
 ## Bộ kiểm thử chạy lại
 
 Bổ sung ngày 08/12/2026: chạy `node --check assets/menu.js`, `node --check assets/app.js` và `node --test tests/*.test.js` tại máy thực thi: **7 trường hợp đạt, 0 thất bại**. Bộ kiểm thử dùng Node.js và DOM mô phỏng; bao gồm đối chiếu 49 món với tài liệu, tìm không dấu, lọc gà, xem thêm, trạng thái rỗng và liên kết liên hệ. Đây không phải kết quả kiểm thử tương tác thực tế trên điện thoại. Cấu hình GitHub Actions đã được thêm; trạng thái chạy xem trong tab Actions của repository.
+
+## Chữ tiếng Việt trên iPhone
+
+Ngày 08/12/2026: chủ dự án cung cấp ảnh cho thấy dấu và khoảng cách ở chữ nghiêng, ví dụ chữ “nhiều”, chưa đẹp. Đã đổi phông chữ nghiêng của các tiêu đề trên màn hình nhỏ sang phông hệ thống, điều chỉnh khoảng cách ký tự. Cần kiểm tra lại trên iPhone thật; chưa thể kết luận đã hết lỗi chỉ từ mã nguồn.
