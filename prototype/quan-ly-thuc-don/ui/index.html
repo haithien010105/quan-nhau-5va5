@@ -25,6 +25,11 @@
         <form id="form">
           <label for="name">Tên món</label><input id="name" name="name" maxlength="100" required>
           <label for="price">Giá (đồng)</label><input id="price" name="price" type="number" min="0" max="1000000000" step="1" inputmode="numeric" required>
+          <label for="priceStatus">Trạng thái giá</label><select id="priceStatus" name="priceStatus" required>
+            <option value="sample">Giá mẫu / tham khảo</option>
+            <option value="actual">Giá bán đã xác nhận</option>
+          </select>
+          <p class="price-help">Chỉ chọn giá đã xác nhận khi bạn đã kiểm tra giá bán của món.</p>
           <label for="category">Nhóm món</label><select id="category" name="category" required>
             <option value="">Chọn nhóm món</option><option value="bò">Bò &amp; lá sách</option><option value="gà">Gà &amp; trứng non</option><option value="cá_hải_sản">Cá &amp; hải sản</option><option value="ốc_ếch">Ốc &amp; ếch</option><option value="rau">Khổ qua &amp; rau</option><option value="khác">Món khác</option>
           </select>

@@ -1,6 +1,6 @@
 // Server-side API prototype: the hosting platform must inject trusted identity headers.
 const CATEGORIES = new Set(['bò', 'gà', 'cá_hải_sản', 'ốc_ếch', 'rau', 'khác']);
-const MUTABLE = new Set(['name', 'price', 'category', 'note', 'visible']);
+const MUTABLE = new Set(['name', 'price', 'priceStatus', 'category', 'note', 'visible']);
 const MAX_BODY_BYTES = 16 * 1024;
 
 class HttpError extends Error {
@@ -87,6 +87,12 @@ function validate(input, { create }) {
   if (Object.hasOwn(input, 'price')) {
     if (!Number.isSafeInteger(input.price) || input.price < 0 || input.price > 1000000000) throw new HttpError(400, 'Giá phải là số nguyên từ 0 đến 1.000.000.000 đồng.');
     result.price = input.price;
+    // A changed amount cannot silently inherit an earlier confirmation.
+    if (!Object.hasOwn(input, 'priceStatus')) result.price_status = 'sample';
+  }
+  if (Object.hasOwn(input, 'priceStatus')) {
+    if (input.priceStatus !== 'sample' && input.priceStatus !== 'actual') throw new HttpError(400, 'Trạng thái giá không hợp lệ.');
+    result.price_status = input.priceStatus;
   }
   if (Object.hasOwn(input, 'category')) {
     if (typeof input.category !== 'string' || !CATEGORIES.has(input.category)) throw new HttpError(400, 'Nhóm món không hợp lệ.');
@@ -102,13 +108,13 @@ function validate(input, { create }) {
 }
 
 function record(row, admin = false) {
-  const value = { id: row.id, name: row.name, price: row.price, category: row.category, note: row.note };
+  const value = { id: row.id, name: row.name, price: row.price, priceStatus: row.price_status, category: row.category, note: row.note };
   if (admin) Object.assign(value, { visible: Boolean(row.visible), revision: row.revision, updatedAt: row.updated_at });
   return value;
 }
 
 async function find(db, id) {
-  return db.prepare('SELECT id, name, price, category, note, visible, revision, created_at, updated_at FROM dishes WHERE id = ?')
+  return db.prepare('SELECT id, name, price, price_status, category, note, visible, revision, created_at, updated_at FROM dishes WHERE id = ?')
     .bind(id).first();
 }
 
@@ -118,13 +124,13 @@ async function handle(request, env) {
   if (!db || typeof db.prepare !== 'function') throw new HttpError(503, 'Chưa kết nối dữ liệu thực đơn.');
   if (url.pathname === '/api/menu') {
     if (request.method !== 'GET') return json({ error: 'Phương thức không được hỗ trợ.' }, 405, { allow: 'GET' });
-    const result = await db.prepare('SELECT id, name, price, category, note FROM dishes WHERE visible = 1 ORDER BY created_at, id').all();
+    const result = await db.prepare('SELECT id, name, price, price_status, category, note FROM dishes WHERE visible = 1 ORDER BY created_at, id').all();
     return json({ items: result.results.map(row => record(row)) });
   }
   if (url.pathname === '/api/admin/dishes') {
     authorize(request, env);
     if (request.method === 'GET') {
-      const result = await db.prepare('SELECT id, name, price, category, note, visible, revision, created_at, updated_at FROM dishes ORDER BY created_at, id').all();
+      const result = await db.prepare('SELECT id, name, price, price_status, category, note, visible, revision, created_at, updated_at FROM dishes ORDER BY created_at, id').all();
       return json({ items: result.results.map(row => record(row, true)) });
     }
     if (request.method !== 'POST') return json({ error: 'Phương thức không được hỗ trợ.' }, 405, { allow: 'GET, POST' });
@@ -132,8 +138,8 @@ async function handle(request, env) {
     const data = validate(await readJson(request), { create: true });
     const id = crypto.randomUUID();
     const now = new Date().toISOString();
-    await db.prepare('INSERT INTO dishes (id, name, price, category, note, visible, revision, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?)')
-      .bind(id, data.name, data.price, data.category, data.note ?? '', data.visible ?? 1, now, now).run();
+    await db.prepare('INSERT INTO dishes (id, name, price, category, note, visible, revision, created_at, updated_at, price_status) VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?)')
+      .bind(id, data.name, data.price, data.category, data.note ?? '', data.visible ?? 1, now, now, data.price_status ?? 'sample').run();
     return json({ item: record(await find(db, id), true) }, 201);
   }
   const match = url.pathname.match(/^\/api\/admin\/dishes\/([a-zA-Z0-9_-]{1,64})$/);
@@ -143,7 +149,7 @@ async function handle(request, env) {
     checkOrigin(request);
     const input = await readJson(request);
     const values = validate(input, { create: false });
-    const fields = Object.keys(values); // Every key is taken from MUTABLE.
+    const fields = Object.keys(values); // Every key is produced by validate, including price_status.
     const setSql = fields.map(field => `${field} = ?`).join(', ');
     const now = new Date().toISOString();
     const result = await db.prepare(`UPDATE dishes SET ${setSql}, revision = revision + 1, updated_at = ? WHERE id = ? AND revision = ?`)

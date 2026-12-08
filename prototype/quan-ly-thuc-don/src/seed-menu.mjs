@@ -55,7 +55,7 @@ export async function seedInitialMenu(db, source) {
     'INSERT INTO menu_seed_markers (seed_key, run_token, item_count, created_at) SELECT ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM dishes) AND NOT EXISTS (SELECT 1 FROM menu_seed_markers) ON CONFLICT(seed_key) DO NOTHING'
   ).bind(SEED_KEY, token, 49, now);
   const inserts = items.map(item => db.prepare(
-    'INSERT INTO dishes (id, name, price, category, note, visible, revision, created_at, updated_at) SELECT ?, ?, ?, ?, ?, 1, 1, ?, ? WHERE EXISTS (SELECT 1 FROM menu_seed_markers WHERE seed_key = ? AND run_token = ?)'
+    "INSERT INTO dishes (id, name, price, category, note, visible, revision, created_at, updated_at, price_status) SELECT ?, ?, ?, ?, ?, 1, 1, ?, ?, 'sample' WHERE EXISTS (SELECT 1 FROM menu_seed_markers WHERE seed_key = ? AND run_token = ?)"
   ).bind(`legacy-${String(item.id).padStart(3, '0')}`, item.name, item.price, item.category, item.note, now, now, SEED_KEY, token));
   const check = db.prepare(
     'SELECT EXISTS(SELECT 1 FROM menu_seed_markers) AS initialized, (SELECT COUNT(*) FROM dishes) AS dish_count'

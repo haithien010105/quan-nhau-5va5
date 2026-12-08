@@ -5,6 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/menu-api.mjs';
 
 const schema = await readFile(new URL('../migrations/0001_create_dishes.sql', import.meta.url), 'utf8');
+const priceSchema = await readFile(new URL('../migrations/0003_add_price_status.sql', import.meta.url), 'utf8');
 const SITE = 'https://quan.example.test';
 const OWNER = 'site-scoped-owner-test-id';
 const ADMIN = { 'oai-authenticated-user-id': OWNER };
@@ -12,6 +13,7 @@ const ADMIN = { 'oai-authenticated-user-id': OWNER };
 function fixture(t) {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(schema);
+  sqlite.exec(priceSchema);
   t.after(() => sqlite.close());
   const db = {
     prepare(sql) {
@@ -74,6 +76,7 @@ test('create validates input, normalizes text, and persists data', async t => {
     { ...chicken, name: '   ' }, { ...chicken, name: 'x'.repeat(101) },
     { ...chicken, price: -1 }, { ...chicken, price: 1.5 }, { ...chicken, price: '60000' },
     { ...chicken, category: 'không có' }, { ...chicken, visible: 1 },
+    { ...chicken, priceStatus: 'unconfirmed' }, { ...chicken, priceStatus: true },
     { ...chicken, note: 'x'.repeat(201) }, { ...chicken, unknown: 'x' },
     { price: 60000, category: 'gà' }
   ]) assert.equal((await call('/api/admin/dishes', { method: 'POST', headers: ADMIN, body: bad })).status, 400);
@@ -127,4 +130,38 @@ test('unsupported methods, invalid paths and unavailable database produce contro
   assert.equal((await call('/api/admin/dishes', { method: 'DELETE', headers: ADMIN })).status, 405);
   assert.equal((await call('/api/admin/dishes/!bad', { headers: ADMIN })).status, 404);
   assert.equal((await call('/api/menu', { envOverride: { DB: null } })).status, 503);
+});
+
+test('schema migration conservatively marks pre-existing prices as sample', t => {
+  const sqlite = new DatabaseSync(':memory:');
+  t.after(() => sqlite.close());
+  sqlite.exec(schema);
+  sqlite.prepare('INSERT INTO dishes (id, name, price, category, note, visible, revision, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .run('old-1', 'Món cũ', 60000, 'khác', '', 1, 1, '2026', '2026');
+  sqlite.exec(priceSchema);
+  assert.equal(sqlite.prepare('SELECT price_status FROM dishes WHERE id = ?').get('old-1').price_status, 'sample');
+  assert.throws(() => sqlite.prepare('UPDATE dishes SET price_status = ? WHERE id = ?').run('unknown', 'old-1'));
+});
+
+test('price status is editable and exposed to admin and public; changing price alone resets to sample', async t => {
+  const { call } = fixture(t);
+  const created = await call('/api/admin/dishes', { method: 'POST', headers: ADMIN, body: chicken });
+  assert.equal(created.body.item.priceStatus, 'sample');
+  const id = created.body.item.id;
+  const confirmed = await call(`/api/admin/dishes/${id}`, { method: 'PATCH', headers: ADMIN, body: { revision: 1, priceStatus: 'actual' } });
+  assert.equal(confirmed.status, 200);
+  assert.equal(confirmed.body.item.priceStatus, 'actual');
+  assert.equal((await call('/api/menu')).body.items[0].priceStatus, 'actual');
+  assert.equal((await call('/api/admin/dishes', { headers: ADMIN })).body.items[0].priceStatus, 'actual');
+
+  const changed = await call(`/api/admin/dishes/${id}`, { method: 'PATCH', headers: ADMIN, body: { revision: 2, price: 150000 } });
+  assert.equal(changed.body.item.priceStatus, 'sample');
+  assert.equal((await call('/api/menu')).body.items[0].priceStatus, 'sample');
+
+  const explicit = await call(`/api/admin/dishes/${id}`, { method: 'PATCH', headers: ADMIN, body: { revision: 3, price: 155000, priceStatus: 'actual' } });
+  assert.equal(explicit.body.item.priceStatus, 'actual');
+  const hidden = await call(`/api/admin/dishes/${id}`, { method: 'PATCH', headers: ADMIN, body: { revision: 4, visible: false } });
+  assert.equal(hidden.body.item.priceStatus, 'actual');
+  assert.equal((await call('/api/menu')).body.items.length, 0);
+  assert.equal((await call(`/api/admin/dishes/${id}`, { method: 'PATCH', headers: ADMIN, body: { revision: 5, priceStatus: 'bad' } })).status, 400);
 });

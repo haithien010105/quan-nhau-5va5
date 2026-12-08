@@ -6,6 +6,7 @@ import { parseSeedMenuSource, seedInitialMenu } from '../src/seed-menu.mjs';
 
 const schema = await readFile(new URL('../migrations/0001_create_dishes.sql', import.meta.url), 'utf8');
 const markerSchema = await readFile(new URL('../migrations/0002_create_seed_marker.sql', import.meta.url), 'utf8');
+const priceSchema = await readFile(new URL('../migrations/0003_add_price_status.sql', import.meta.url), 'utf8');
 const source = await readFile(new URL('../fixtures/menu.js', import.meta.url), 'utf8');
 const documented = await readFile(new URL('../fixtures/menu.md', import.meta.url), 'utf8');
 
@@ -14,6 +15,7 @@ function fixture(t) {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(schema);
   sqlite.exec(markerSchema);
+  sqlite.exec(priceSchema);
   t.after(() => sqlite.close());
   const db = {
     prepare(sql) {
@@ -54,12 +56,13 @@ test('seed exactly once; rerun does not overwrite an edit, reveal hidden food, o
   const { sqlite, db } = fixture(t);
   assert.deepEqual(await seedInitialMenu(db, source), { status: 'initialized', inserted: 49 });
   assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM dishes').get().n, 49);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) n FROM dishes WHERE price_status = 'sample'").get().n, 49);
   assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM menu_seed_markers').get().n, 1);
-  sqlite.prepare('UPDATE dishes SET price = ?, visible = 0, revision = 2 WHERE id = ?').run(88000, 'legacy-001');
+  sqlite.prepare("UPDATE dishes SET price = ?, visible = 0, revision = 2, price_status = 'actual' WHERE id = ?").run(88000, 'legacy-001');
   sqlite.prepare('DELETE FROM dishes WHERE id = ?').run('legacy-002');
   assert.deepEqual(await seedInitialMenu(db, source), { status: 'already_initialized', inserted: 0 });
   assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM dishes').get().n, 48);
-  assert.deepEqual({ ...sqlite.prepare('SELECT price, visible, revision FROM dishes WHERE id = ?').get('legacy-001') }, { price: 88000, visible: 0, revision: 2 });
+  assert.deepEqual({ ...sqlite.prepare('SELECT price, visible, revision, price_status FROM dishes WHERE id = ?').get('legacy-001') }, { price: 88000, visible: 0, revision: 2, price_status: 'actual' });
   assert.equal(sqlite.prepare('SELECT * FROM dishes WHERE id = ?').get('legacy-002'), undefined);
 });
 
@@ -80,7 +83,7 @@ test('a marker for any earlier seed blocks initialization on an empty database',
 
 test('existing data with no seed marker fails closed without writing marker or data', async t => {
   const { sqlite, db } = fixture(t);
-  sqlite.prepare("INSERT INTO dishes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)").run('existing', 'Món của quán', 90000, 'khác', '', 0, 1, '2026', '2026');
+  sqlite.prepare('INSERT INTO dishes (id, name, price, category, note, visible, revision, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run('existing', 'Món của quán', 90000, 'khác', '', 0, 1, '2026', '2026');
   assert.deepEqual(await seedInitialMenu(db, source), { status: 'not_empty', inserted: 0 });
   assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM dishes').get().n, 1);
   assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM menu_seed_markers').get().n, 0);

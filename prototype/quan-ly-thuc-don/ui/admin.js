@@ -19,8 +19,9 @@
     $('form-title').textContent = 'Thêm món mới'; $('cancel').textContent = 'Làm mới';
   }
   function startEdit(item) {
-    editing = { id: item.id, revision: item.revision };
+    editing = { id: item.id, revision: item.revision, price: item.price };
     for (const key of ['name', 'price', 'category', 'note']) $(key).value = item[key];
+    $('priceStatus').value = item.priceStatus === 'actual' ? 'actual' : 'sample';
     $('visible').checked = item.visible;
     $('form-title').textContent = 'Chỉnh sửa món'; $('cancel').textContent = 'Hủy chỉnh sửa';
     $('editor').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('name').focus({ preventScroll: true });
@@ -34,7 +35,8 @@
       const row = document.createElement('article'); row.className = 'item';
       const text = document.createElement('div'), name = document.createElement('strong'), detail = document.createElement('small');
       name.textContent = item.name;
-      detail.textContent = `${currency.format(item.price)}đ · ${item.visible ? 'Đang hiện' : 'Đang ẩn'}`;
+      const priceLabel = item.priceStatus === 'actual' ? 'Giá bán đã xác nhận' : 'Giá mẫu';
+      detail.textContent = `${currency.format(item.price)}đ · ${priceLabel} · ${item.visible ? 'Đang hiện' : 'Đang ẩn'}`;
       if (!item.visible) detail.className = 'hidden-badge';
       text.append(name, detail);
       const actions = document.createElement('div'); actions.className = 'item-actions';
@@ -61,13 +63,19 @@
     catch (error) { announce(error.message); } finally { setBusy(false); }
   });
   $('search').addEventListener('input', render);
+  $('price').addEventListener('input', () => {
+    if (editing && Number($('price').value) !== editing.price && $('priceStatus').value === 'actual') {
+      $('priceStatus').value = 'sample';
+      announce('Giá đã thay đổi. Hãy xác nhận lại trạng thái giá trước khi lưu.');
+    }
+  });
   $('new').addEventListener('click', () => { reset(); $('editor').scrollIntoView({ behavior:'smooth', block:'start' }); $('name').focus({ preventScroll:true }); });
   $('cancel').addEventListener('click', reset);
   form.addEventListener('submit', async event => {
     event.preventDefault(); if (busy || !form.reportValidity()) return;
     const price = Number($('price').value);
     if (!Number.isSafeInteger(price) || price < 0 || price > 1000000000) { announce('Giá cần là số nguyên hợp lệ.'); return; }
-    const data = { name:$('name').value.trim(), price, category:$('category').value, note:$('note').value.trim(), visible:$('visible').checked };
+    const data = { name:$('name').value.trim(), price, priceStatus:$('priceStatus').value, category:$('category').value, note:$('note').value.trim(), visible:$('visible').checked };
     if (!data.name) { announce('Vui lòng nhập tên món.'); $('name').focus(); return; }
     const wasEditing = editing !== null;
     const path = wasEditing ? `/api/admin/dishes/${encodeURIComponent(editing.id)}` : '/api/admin/dishes';
