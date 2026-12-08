@@ -4,9 +4,9 @@
 
 Gần gũi, ấm cúng, dễ đọc và ưu tiên điện thoại. Bộ màu gợi ý riêng cho quán, chưa được duyệt giao diện cuối: xanh lá đậm `#244B3C`, nền kem `#F8F4EA`, cam đất `#C65A32`, vàng ấm `#D8A94A`, chữ `#292721`, trắng `#FFFFFF`. Kiểm tra độ tương phản thực tế khi làm giao diện.
 
-## Bố cục dự kiến
+## Bố cục website
 
-Đầu trang → giới thiệu → thực đơn → không gian → liên hệ → chân trang. Điện thoại có các nút xem menu, gọi quán và chỉ đường khi thông tin được xác nhận.
+Website gồm năm trang riêng: Trang chủ, Giới thiệu, Thực đơn, Không gian và Liên hệ. Thanh điều hướng có liên kết tới từng trang; trên điện thoại có nút Menu. Trang thực đơn đặt phần tìm kiếm, lọc và danh sách món trước các ảnh gợi ý.
 
 ## Ảnh
 

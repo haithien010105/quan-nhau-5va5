@@ -29,3 +29,7 @@ Bổ sung ngày 08/12/2026: chạy `node --check assets/menu.js`, `node --check 
 ## Chữ tiếng Việt trên máy tính
 
 Ngày 08/12/2026: chủ dự án xác nhận ảnh lỗi dấu và khoảng cách chữ, như “nhiều”, “một cuộc hẹn vui” và “cùng ngồi lại”, được chụp trên máy tính. Trước đó đã hiểu nhầm thành lỗi trên iPhone và chỉ đổi phông cho màn hình nhỏ. Đã đổi phông cho tiêu đề và chữ trên ảnh trên mọi kích thước, đồng thời bỏ khoảng cách chữ âm tại các vị trí liên quan. Trên trình duyệt kiểm thử máy tính, các ví dụ hiển thị liền dấu; cần chủ dự án kiểm tra lại trên máy tính của mình.
+
+## Điều hướng nhiều trang
+
+Ngày 08/12/2026: tách website thành 5 trang. Đã kiểm tra liên kết nội bộ, ID và tài nguyên trên cả 5 trang; thử chuyển từ Trang chủ sang Thực đơn, Không gian, Liên hệ trên trình duyệt máy tính, thử tìm không dấu. Bộ kiểm thử Node cập nhật: 8 trường hợp đạt, 0 thất bại tại máy thực thi. Menu điều hướng điện thoại dùng nút mở/đóng; chưa thử lại trên điện thoại thật với cấu trúc mới.

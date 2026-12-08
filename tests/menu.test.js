@@ -6,7 +6,8 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const html = read('index.html');
+const html = read('thuc-don.html');
+const contactHtml = read('lien-he.html');
 const menuSource = read('assets/menu.js');
 const appSource = read('assets/app.js');
 const documentedRows = [...read('docs/menu.md').matchAll(/^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([\d.]+)\s*\|/gm)]
@@ -120,8 +121,28 @@ test('xem thêm cho đến khi hết và tìm kiếm đặt lại giới hạn',
 });
 
 test('nội dung liên hệ và nhãn giá mẫu trong trang không bị mất', () => {
-  assert.ok(html.includes('tel:0935465305'));
-  assert.ok(html.includes('https://maps.app.goo.gl/TdGAEoASBkfr721y9'));
-  assert.ok(html.includes('datetime="12:00"') && html.includes('datetime="00:00"'));
+  assert.ok(contactHtml.includes('tel:0935465305'));
+  assert.ok(contactHtml.includes('https://maps.app.goo.gl/TdGAEoASBkfr721y9'));
+  assert.ok(contactHtml.includes('datetime="12:00"') && contactHtml.includes('datetime="00:00"'));
   assert.ok(html.includes('Giá hiển thị mang tính tham khảo'));
+});
+
+test('năm trang đều có điều hướng và liên kết nội bộ hợp lệ', () => {
+  const pages = ['index.html', 'gioi-thieu.html', 'thuc-don.html', 'khong-gian.html', 'lien-he.html'];
+  for (const page of pages) {
+    const source = read(page);
+    for (const target of pages) {
+      assert.ok(source.includes(`href="${target}"`), `${page}: thiếu điều hướng tới ${target}`);
+    }
+    for (const [, href] of source.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      if (/^(?:https?:|tel:)/.test(href)) continue;
+      const [file, fragment] = href.split('#');
+      const target = file || page;
+      assert.ok(pages.includes(target), `${page}: trang không tồn tại: ${href}`);
+      if (fragment) {
+        const targetHtml = read(target);
+        assert.ok(targetHtml.includes(`id="${fragment}"`), `${page}: mục không tồn tại: ${href}`);
+      }
+    }
+  }
 });
