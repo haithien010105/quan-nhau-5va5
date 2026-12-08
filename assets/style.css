@@ -32,3 +32,10 @@ body{line-height:1.6}.wrap{width:min(1200px,calc(100% - 80px))}.preview-banner{m
 .footer-brand{--logo-accent:#e59669}
 @media(max-width:620px){.brand-mark{width:66px}.brand-text{font-size:.66rem}.brand-text small{font-size:.56rem}.menu-logo{width:43px}.photo-badge .brand-graphic{width:38px}.place-card .place-logo{width:min(185px,75%)}}
 .place-section .place-card p{color:#fff7e5}
+/* Kiểu chữ 5&5 uốn lượn, thống nhất trên các nền. */
+.mark-swash{stroke:var(--logo-accent,#c65a32)}
+.brand-mark{width:82px}
+.photo-badge .brand-graphic{width:51px}
+.menu-logo{width:62px}
+.place-card .place-logo{width:min(240px,78%)}
+@media(max-width:620px){.brand-mark{width:72px}.photo-badge .brand-graphic{width:41px}.menu-logo{width:48px}.place-card .place-logo{width:min(195px,78%)}}
