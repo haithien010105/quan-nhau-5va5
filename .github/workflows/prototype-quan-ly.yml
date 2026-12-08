@@ -1,0 +1,24 @@
+name: Kiểm thử nền quản lý món
+on:
+  push:
+    branches: [feature/quan-ly-thuc-don]
+  pull_request:
+    branches: [feature/website-ban-dau]
+    paths: ['prototype/quan-ly-thuc-don/**', '.github/workflows/prototype-quan-ly.yml']
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Kiểm tra API, dữ liệu và cú pháp giao diện
+        working-directory: prototype/quan-ly-thuc-don
+        run: |
+          node --check src/menu-api.mjs
+          node --check src/seed-menu.mjs
+          node --check ui/admin.js
+          node --test tests/*.test.mjs
