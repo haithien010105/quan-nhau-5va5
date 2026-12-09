@@ -1,11 +1,15 @@
 import handler from "vinext/server/fetch-handler";
 import menuApi from "../lib/menu-api.mjs";
+import ordersApi from "../lib/orders-api.mjs";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/orders" || pathname.startsWith("/api/staff/")) {
+      return ordersApi.fetch(request, env);
+    }
     if (pathname === "/api/menu" || pathname.startsWith("/api/admin/")) {
       return menuApi.fetch(request, env);
     }

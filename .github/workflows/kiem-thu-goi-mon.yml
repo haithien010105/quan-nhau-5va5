@@ -12,4 +12,4 @@ jobs:
           node-version: '24'
       - name: Kiểm thử luồng gọi món
         working-directory: prototype/goi-mon-theo-ban
-        run: node --test tests/*.test.mjs
+        run: node --test tests/*.test.mjs shared-order/tests/*.test.mjs
