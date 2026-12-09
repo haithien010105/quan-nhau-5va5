@@ -1,0 +1,38 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+
+test('local flow: table orders, authorization, retry, billing and next visit', async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'5va5-'));const port=String(20000+Math.floor(Math.random()*20000));const base=`http://127.0.0.1:${port}`,key='test-secret-for-staff';
+ const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:port,STAFF_KEY:key,DEMO_DB:join(dir,'data.sqlite')},stdio:'ignore'});
+ t.after(async()=>{server.kill();await new Promise(r=>server.once('exit',r));await rm(dir,{recursive:true,force:true});});
+ let ready=false;for(let n=0;n<80;n++){try{const r=await fetch(base+'/api/menu');if(r.ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,50))}assert.ok(ready);
+ const get=async(path,opts={})=>{const r=await fetch(base+path,opts);return {status:r.status,data:await r.json()}};
+ const staff={authorization:'Bearer '+key,origin:base},orderHeaders={'content-type':'application/json',origin:base};
+ assert.equal((await get('/api/menu')).data.items.length,49);
+ assert.equal((await get('/api/staff/tables')).status,401);
+ assert.equal((await get('/api/staff/tables',{headers:{authorization:'Bearer wrong'}})).status,401);
+ const payload={table:1,requestId:randomUUID(),items:[{id:1,qty:2,note:'Ít cay'}]};
+ assert.equal((await get('/api/orders',{method:'POST',headers:{'content-type':'application/json',origin:'http://attacker.test'},body:JSON.stringify(payload)})).status,403);
+ assert.equal((await get('/api/orders',{method:'POST',headers:orderHeaders,body:JSON.stringify({...payload,table:99})})).status,400);
+ assert.equal((await get('/api/orders',{method:'POST',headers:orderHeaders,body:JSON.stringify({...payload,items:[{id:1,qty:-1,note:''}]})})).status,400);
+ const post=async p=>get('/api/orders',{method:'POST',headers:orderHeaders,body:JSON.stringify(p)});
+ const first=await post(payload);assert.equal(first.status,200);assert.equal(first.data.duplicate,false);
+ const retry=await post(payload);assert.equal(retry.data.id,first.data.id);assert.equal(retry.data.duplicate,true);
+ assert.equal((await post({...payload,items:[{id:1,qty:3,note:''}]})).status,409);
+ const second=await post({table:1,requestId:randomUUID(),items:[{id:2,qty:1,note:''}]});assert.equal(second.status,200);
+ let tables=(await get('/api/staff/tables',{headers:staff})).data.tables;let table=tables[0];assert.equal(table.orders.length,2);assert.equal(table.total,0);assert.equal(table.orders[0].items[0].price,60000);
+ assert.equal((await get('/api/staff/tables/1/close',{method:'POST',headers:staff})).status,409);
+ assert.equal((await get(`/api/staff/orders/${first.data.id}/confirm`,{method:'POST',headers:staff})).status,200);
+ assert.equal((await get(`/api/staff/orders/${first.data.id}/confirm`,{method:'POST',headers:staff})).status,409);
+ assert.equal((await get(`/api/staff/orders/${second.data.id}/cancel`,{method:'POST',headers:staff})).status,200);
+ table=(await get('/api/staff/tables',{headers:staff})).data.tables[0];assert.equal(table.total,120000);
+ const closed=await get('/api/staff/tables/1/close',{method:'POST',headers:staff});assert.equal(closed.status,200);assert.equal(closed.data.bill.total,120000);
+ assert.equal((await get('/api/staff/tables',{headers:staff})).data.tables[0].visit,null);
+ const next=await post({table:1,requestId:randomUUID(),items:[{id:3,qty:1,note:''}]});assert.equal(next.status,200);
+ table=(await get('/api/staff/tables',{headers:staff})).data.tables[0];assert.equal(table.orders.length,1);assert.equal(table.total,0);
+});
