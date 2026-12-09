@@ -10,7 +10,7 @@
 
 ## Kết quả hiện tại
 
-Site thử riêng đã được tạo và migration D1 đã chạy. Dữ liệu `dishes` và `staging_staff_access` đang rỗng: thao tác chọn tài khoản đăng nhập chưa hoàn tất. Biến `STAGING_BOOTSTRAP_ENABLED` đã chuyển thành `false` và phiên bản được triển khai lại với revision cấu hình mới. Website cũ không bị thay đổi.
+Site thử riêng đã được tạo và migration D1 đã chạy. Dữ liệu `dishes` đã được nhập 49 món giá mẫu qua kênh dịch vụ được cấp phép cho Site riêng; `staging_staff_access` vẫn rỗng vì lựa chọn tài khoản đăng nhập chưa hoàn tất. Endpoint nhập tạm đã được gỡ sau khi hoàn tất. Biến `STAGING_BOOTSTRAP_ENABLED` đã chuyển thành `false` và phiên bản được triển khai lại với revision cấu hình mới. Website cũ không bị thay đổi.
 
 Đã build; trên D1 local mới, kiểm tra khởi tạo 49 món, yêu cầu không có identity/sai Origin/bởi ID khác, chạy lại không nhân đôi, thêm/ẩn món, gửi lại đơn, thay giá, xác nhận và kết thúc bàn 20. Kiểm tra riêng sau khi tắt cờ: endpoint trả 404 và tài khoản thử đã gắn vẫn xem được danh sách bàn. Danh tính trong kiểm thử là giả lập, không chứng minh xử lý identity thật hay khả năng chặn giả mạo header của Sites.
 
