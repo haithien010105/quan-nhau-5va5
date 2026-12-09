@@ -1,6 +1,6 @@
-'use strict';
+import { isTableNumber } from './table-config.mjs';
 const $=s=>document.querySelector(s), params=new URLSearchParams(location.search), table=Number(params.get('ban'));
-const valid=Number.isInteger(table)&&table>=1&&table<=10;
+const valid=isTableNumber(table);
 $('#table-label').textContent=valid?`Bàn ${table} · Bản thử`:'Chưa chọn bàn';$('#bad-table').hidden=valid;
 let menu=[],cart=new Map(),requestId=null,busy=false;
 const money=n=>new Intl.NumberFormat('vi-VN').format(n)+'đ';

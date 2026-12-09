@@ -13,13 +13,16 @@ test('local flow: table orders, authorization, retry, billing and next visit', a
  let ready=false;for(let n=0;n<80;n++){try{const r=await fetch(base+'/api/menu');if(r.ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,50))}assert.ok(ready);
  const get=async(path,opts={})=>{const r=await fetch(base+path,opts);return {status:r.status,data:await r.json()}};
  const staff={authorization:'Bearer '+key,origin:base},orderHeaders={'content-type':'application/json',origin:base};
- for (const path of ['/qr-ban','/qr-page.mjs','/qr-utils.mjs','/vendor/qrcode.mjs']) assert.equal((await fetch(base+path)).status,200);
+ for (const path of ['/qr-ban','/qr-page.mjs','/qr-utils.mjs','/table-config.mjs','/vendor/qrcode.mjs']) assert.equal((await fetch(base+path)).status,200);
  assert.equal((await get('/api/menu')).data.items.length,49);
+ assert.equal((await get('/api/staff/tables',{headers:staff})).data.tables.length,20);
  assert.equal((await get('/api/staff/tables')).status,401);
  assert.equal((await get('/api/staff/tables',{headers:{authorization:'Bearer wrong'}})).status,401);
  const payload={table:1,requestId:randomUUID(),items:[{id:1,qty:2,note:'Ít cay'}]};
  assert.equal((await get('/api/orders',{method:'POST',headers:{'content-type':'application/json',origin:'http://attacker.test'},body:JSON.stringify(payload)})).status,403);
- assert.equal((await get('/api/orders',{method:'POST',headers:orderHeaders,body:JSON.stringify({...payload,table:99})})).status,400);
+ assert.equal((await get('/api/orders',{method:'POST',headers:orderHeaders,body:JSON.stringify({...payload,table:21})})).status,400);
+ const table20=await get('/api/orders',{method:'POST',headers:orderHeaders,body:JSON.stringify({...payload,table:20,requestId:randomUUID()})});assert.equal(table20.status,200);
+ assert.equal((await get('/api/staff/tables',{headers:staff})).data.tables[19].orders.length,1);
  assert.equal((await get('/api/orders',{method:'POST',headers:orderHeaders,body:JSON.stringify({...payload,items:[{id:1,qty:-1,note:''}]})})).status,400);
  const post=async p=>get('/api/orders',{method:'POST',headers:orderHeaders,body:JSON.stringify(p)});
  const first=await post(payload);assert.equal(first.status,200);assert.equal(first.data.duplicate,false);

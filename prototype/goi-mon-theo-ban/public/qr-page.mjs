@@ -1,8 +1,9 @@
 import { tableQr } from './qr-utils.mjs';
+import { TABLE_COUNT } from './table-config.mjs';
 const sheet = document.querySelector('#qr-sheet');
 const error = document.querySelector('#error');
 try {
-  for (let table = 1; table <= 10; table++) {
+  for (let table = 1; table <= TABLE_COUNT; table++) {
     const { url, code } = tableQr(location.origin, table);
     const card = document.createElement('article'); card.className = 'qr-card';
     const name = document.createElement('p'); name.className = 'qr-brand'; name.textContent = 'QUÁN NHẬU 5&5';
