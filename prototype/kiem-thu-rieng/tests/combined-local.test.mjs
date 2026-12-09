@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+const base='http://127.0.0.1:4183', owner='fake-owner-for-local-test';
+const server=spawn('npm',['start','--','--port','4183','--var','STAGING_BOOTSTRAP_ENABLED:true'],{stdio:'ignore',detached:true});
+try {
+ let ready=false;for(let i=0;i<100;i++){try{const r=await fetch(base+'/api/menu');if(r.ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,200));}assert.ok(ready,'Local Worker did not start');
+ const request=async(path,opts={})=>{const r=await fetch(base+path,{...opts,signal:AbortSignal.timeout(7000)});const raw=await r.text();let body;try{body=JSON.parse(raw)}catch{body={error:raw}}return {status:r.status,body}};
+ for(const path of ['/','/thuc-don.html','/goi-mon/','/nhan-don/','/qr-ban/','/qr-utils.mjs','/vendor/qrcode.mjs'])assert.equal((await fetch(base+path)).status,200,path);
+ const staff={'oai-authenticated-user-id':owner,'content-type':'application/json',origin:base};
+ const setup=async headers=>{let r;for(let i=0;i<4;i++){r=await request('/api/setup-staging',{method:'POST',headers,body:'{}'});if(r.status!==503)return r;}return r;};
+ assert.equal((await setup({'content-type':'application/json',origin:base})).status,401);
+ assert.equal((await setup({...staff,origin:'http://elsewhere.test'})).status,403);
+ assert.equal((await setup(staff)).body.status,'initialized');
+ assert.equal((await setup(staff)).body.status,'already_initialized');
+ assert.equal((await setup({...staff,'oai-authenticated-user-id':'other'})).status,403);
+ assert.equal((await request('/api/staff/tables')).status,401);
+ assert.equal((await request('/api/staff/tables',{headers:{'oai-authenticated-user-id':'other'}})).status,403);
+ const menu=await request('/api/menu');assert.equal(menu.status,200);assert.equal(menu.body.items.filter(x=>x.id.startsWith('legacy-')).length,49);
+ const name='Món tích hợp thử '+randomUUID().slice(0,6);
+ let created=await request('/api/admin/dishes',{method:'POST',headers:staff,body:JSON.stringify({name,price:55000,priceStatus:'sample',category:'khác',visible:true})});assert.equal(created.status,201);const dish=created.body.item;
+ const view=await request('/api/menu');assert.equal(view.body.items.find(x=>x.id===dish.id).price,55000);
+ const payload={table:20,requestId:randomUUID(),items:[{id:dish.id,qty:2,note:'Ít cay',expectedPrice:55000,expectedPriceStatus:'sample'}]};
+ const customer={'content-type':'application/json',origin:base};
+ let order=await request('/api/orders',{method:'POST',headers:customer,body:JSON.stringify(payload)});assert.equal(order.status,201);assert.equal(order.body.duplicate,false);
+ let retry=await request('/api/orders',{method:'POST',headers:customer,body:JSON.stringify(payload)});assert.equal(retry.status,201);assert.equal(retry.body.duplicate,true);assert.equal(retry.body.id,order.body.id);
+ const updated=await request('/api/admin/dishes/'+dish.id,{method:'PATCH',headers:staff,body:JSON.stringify({revision:dish.revision,price:65000})});assert.equal(updated.status,200);
+ const stale=await request('/api/orders',{method:'POST',headers:customer,body:JSON.stringify({...payload,requestId:randomUUID()})});assert.equal(stale.status,409);
+ const confirm=await request('/api/staff/orders/'+order.body.id+'/confirm',{method:'POST',headers:staff});assert.equal(confirm.status,200);
+ let table=(await request('/api/staff/tables',{headers:staff})).body.tables[19];assert.equal(table.table,20);assert.equal(table.orders.length,1);assert.equal(table.orders[0].items[0].price,55000);assert.equal(table.total,110000);
+ const end=await request('/api/staff/tables/20/close',{method:'POST',headers:staff});assert.equal(end.status,200);
+ assert.equal((await request('/api/staff/tables',{headers:staff})).body.tables[19].visit,null);
+ const hidden=await request('/api/admin/dishes/'+dish.id,{method:'PATCH',headers:staff,body:JSON.stringify({revision:updated.body.item.revision,visible:false})});assert.equal(hidden.status,200);
+ assert.ok(!(await request('/api/menu')).body.items.some(x=>x.id===dish.id));
+ console.log('Các trang trả 200; D1 local: 49 món, đồng bộ menu, bàn 20, gửi lại, giá thay đổi, xác nhận và kết thúc bàn đều đạt.');
+} finally {try{process.kill(-server.pid,'SIGTERM')}catch{}}
