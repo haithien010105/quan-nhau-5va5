@@ -13,6 +13,7 @@ test('local flow: table orders, authorization, retry, billing and next visit', a
  let ready=false;for(let n=0;n<80;n++){try{const r=await fetch(base+'/api/menu');if(r.ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,50))}assert.ok(ready);
  const get=async(path,opts={})=>{const r=await fetch(base+path,opts);return {status:r.status,data:await r.json()}};
  const staff={authorization:'Bearer '+key,origin:base},orderHeaders={'content-type':'application/json',origin:base};
+ for (const path of ['/qr-ban','/qr-page.mjs','/qr-utils.mjs','/vendor/qrcode.mjs']) assert.equal((await fetch(base+path)).status,200);
  assert.equal((await get('/api/menu')).data.items.length,49);
  assert.equal((await get('/api/staff/tables')).status,401);
  assert.equal((await get('/api/staff/tables',{headers:{authorization:'Bearer wrong'}})).status,401);
